@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin - SecureHaven{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 class="section-title" style="margin: 0;">Dashboard</h1>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger" style="padding: 8px 16px; font-size: 0.9rem;">
+            Sign Out
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div id="totalResidents" class="stat-value">0</div>
+            <div class="stat-label">Total Residents</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--success)">✓</div>
+            <div id="grantedToday" class="stat-value">0</div>
+            <div class="stat-label">Access Granted Today</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--danger)">✕</div>
+            <div id="deniedToday" class="stat-value">0</div>
+            <div class="stat-label">Access Denied Today</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="color: var(--warning)">⚠️</div>
+            <div id="unresolvedAlerts" class="stat-value">0</div>
+            <div class="stat-label">Unresolved Alerts</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Add Resident Form -->
+        <div class="glass-card">
+            <h2 class="section-title">Add New Resident</h2>
+
+            <div id="formMessage" class="form-message"></div>
+
+            <form id="addResidentForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number (Optional)</label>
+                    <input type="tel" name="mobile" class="form-control" placeholder="+1 234 567 8900">
+                </div>
+
+                <div class="form-group">
+                    <label>Face Photo (Required)</label>
+                    <div class="image-preview" id="imagePreview">
+                        <span style="color: var(--text-secondary)">Preview</span>
+                    </div>
+                    <label class="btn btn-primary file-upload">
+                        📸 Choose Photo
+                        <input type="file" id="residentImage" name="image" accept="image/*" required
+                            style="display: none;">
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; justify-content: center; margin-top: 20px;">
+                    Add Resident
+                </button>
+            </form>
+        </div>
+
+        <!-- Residents List & Logs -->
+        <div style="display: flex; flex-direction: column;">
+            <div class="glass-card">
+                <h2 class="section-title">Registered Residents</h2>
+                <div id="residentsList" class="residents-grid">
+                    <!-- Residents loaded via JS -->
+                    <p style="color: var(--text-secondary)">Loading residents...</p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 class="section-title" style="margin-bottom: 0;">Access Logs</h2>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn filter-btn active" data-filter="all"
+                            style="padding: 5px 10px; font-size: 0.8rem; background: rgba(255,255,255,0.1); color: white;">All</button>
+                        <button class="btn filter-btn" data-filter="granted"
+                            style="padding: 5px 10px; font-size: 0.8rem; background: rgba(255,255,255,0.1); color: white;">Granted</button>
+                        <button class="btn filter-btn" data-filter="denied"
+                            style="padding: 5px 10px; font-size: 0.8rem; background: rgba(255,255,255,0.1); color: white;">Denied</button>
+                    </div>
+                </div>
+                <div id="accessLogs" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Logs loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+{% endblock %}

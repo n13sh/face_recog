@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.whl
+*.exe
+*.log
+.env
+.venv/
+venv/
+.DS_Store
+admin_creation_log.txt
+init_log.txt
+data/face_data.pkl
+data/users.db
+models/*.dat
+models/*.h5

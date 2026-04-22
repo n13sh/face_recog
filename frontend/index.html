@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}TACTICAL HUD - LIVE FEED{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Video Feed Section -->
+    <div class="main-column">
+        <div class="video-container">
+            <img id="videoFeed" src="{{ url_for('video_feed') }}" alt="Live Feed" class="video-feed">
+            <div class="live-badge">
+                <div class="live-dot"></div> LIVE
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Sidebar -->
+    <div class="sidebar-column">
+        <!-- Current Status -->
+        <div id="statusCard" class="glass-card status-card">
+            <div class="status-header">
+                <div id="statusIcon" class="status-icon">🔒</div>
+                <div id="statusMessage" class="status-message">System Ready</div>
+            </div>
+            <div id="statusTimestamp" class="status-timestamp">Monitoring active</div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="glass-card">
+            <h3 class="section-title">DETECTION LOGS</h3>
+            <div id="alertsList" class="alerts-list">
+                <!-- Alerts will be injected here -->
+                <div class="alert-item">
+                    <div class="alert-content">
+                        <div class="alert-time">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 class="section-title">Quick Actions</h3>
+            <a href="/admin" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                MANAGE INTEL
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
